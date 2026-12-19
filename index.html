@@ -657,6 +657,90 @@
       min-width: 520px;
     }
 
+    .store-health-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .health-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+    }
+
+    .health-item:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .health-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .health-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-box {
+      position: relative;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #1C1917;
+      color: #FFFFFF;
+      border-radius: 5px;
+      padding: 7px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      white-space: nowrap;
+      z-index: 25;
+      transform: translate(-50%, calc(-100% - 10px));
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-tooltip strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .chart-tooltip-range {
+      display: block;
+      font-size: 11px;
+      color: #D6D3D1;
+    }
+
+    @media (max-width: 640px) {
+      .store-health-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .health-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 8px;
+      }
+      .health-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+
     .chart-legend {
       display: flex;
       align-items: center;
@@ -1889,6 +1973,7 @@
             </div>
             <button type="button" class="btn btn-primary" id="today-plan-btn">Plan this week&#39;s restock</button>
           </div>
+          <div class="store-health-strip" id="store-health-strip" aria-label="Store health"></div>
           <div class="stat-grid" id="today-stats"></div>
           <div class="card">
             <div class="card-header">
@@ -1919,7 +2004,9 @@
               <h2 class="page-title">Billing</h2>
               <p class="page-sub">Create bills quickly, track Cash, UPI, or Udhaar, and share bill text on WhatsApp.</p>
             </div>
+            <button type="button" class="btn" id="close-day-btn">Close day</button>
           </div>
+          <div id="close-day-banner" class="notice notice-teal hidden" role="status"></div>
           <div id="last-bill-banner" class="notice notice-teal hidden"></div>
           <div class="billing-grid">
             <div>
@@ -2012,7 +2099,7 @@
                   <option value="99">99%</option>
                 </select>
               </label>
-              <button type="button" class="btn btn-primary" id="run-restock-btn">Recalculate</button>
+              <button type="button" class="btn btn-primary" id="run-restock-btn">Forecast &amp; Restock</button>
             </div>
           </div>
           <div class="card">
@@ -2065,6 +2152,7 @@
                 <span class="legend-item"><span class="legend-line" style="background:#0F766E;"></span> Forecast (next 7 days)</span>
                 <span class="legend-item"><span class="legend-band"></span> 80% confidence band</span>
                 <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #78716C;height:0;"></span> Today</span>
+                <span class="legend-item"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFFFFF;border:2px solid #D97706;"></span> Today so far</span>
               </div>
             </div>
             <div class="card">
@@ -3731,6 +3819,19 @@
           if (c.balance > 0) { udhaarTotal += c.balance; udhaarCustCount += 1; }
         });
 
+        var analysesForHealth = state.items.map(function (it) { return analyzeItem(it, z); });
+        var lowWarningsCount = 0;
+        var overstockCapitalTotal = 0;
+        analysesForHealth.forEach(function (a) {
+          if (a.primaryStatus === "Critical" || a.primaryStatus === "Reorder") lowWarningsCount += 1;
+          overstockCapitalTotal += a.overstockCapital;
+        });
+
+        $("store-health-strip").innerHTML =
+          '<div class="health-item"><span class="health-label">Total active products</span><span class="health-value">' + fmtNum(state.items.length, 0) + '</span></div>' +
+          '<div class="health-item"><span class="health-label">Low-stock warnings</span><span class="health-value">' + fmtNum(lowWarningsCount, 0) + '</span></div>' +
+          '<div class="health-item"><span class="health-label">Capital locked in overstock</span><span class="health-value">' + fmtINR(overstockCapitalTotal) + '</span></div>';
+
         var stockValue = state.items.reduce(function (s, it) { return s + it.stock * it.unitCost; }, 0);
         var trend7 = getDailyTotals(7, true);
         var salesSpark = renderSparklineSvg(trend7.map(function (d) { return d.sales; }), "#0F766E");
@@ -4081,9 +4182,13 @@
         sel.value = selectedForecastId;
       }
 
+      function getHistoryEndDate() {
+        return state.historyEndDate || addDaysStr(getTodayStr(), -1);
+      }
+
       function renderForecast() {
         populateForecastSelect();
-        var yesterday = addDaysStr(getTodayStr(), -1);
+        var histEnd = getHistoryEndDate();
         var z = getZValue();
 
         if (selectedForecastId === "all") {
@@ -4097,15 +4202,16 @@
             });
             totalSeries.push(dayVal);
           }
-          var fcAll = runSeriesForecast(totalSeries, yesterday);
+          var todayRevSoFar = state.items.reduce(function (s, it) { return s + (it.soldToday || 0) * it.sellingPrice; }, 0);
+          var fcAll = runSeriesForecast(totalSeries, histEnd);
           var mu28All = mean(totalSeries.slice(-28));
           var sd28All = stdDev(totalSeries.slice(-28));
           var totalStockVal = state.items.reduce(function (s, it) { return s + it.stock * it.unitCost; }, 0);
           var totalRevForecast = fcAll.valid ? fcAll.forecast.reduce(function (s, p) { return s + p.value; }, 0) : 0;
 
           $("forecast-chart-title").textContent = "All items — Daily sales value (₹)";
-          $("forecast-chart-sub").textContent = "Combined across " + state.items.length + " items. Y-axis starts near 80% of minimum value.";
-          renderSvgChart(fcAll, "₹", true);
+          $("forecast-chart-sub").textContent = "Combined across " + state.items.length + " items. Today so far: " + fmtINR(todayRevSoFar) + ". Y-axis starts near 80% of minimum value.";
+          renderSvgChart(fcAll, "₹", true, todayRevSoFar);
 
           $("forecast-metrics-list").innerHTML =
             '<li><span class="metric-name">Avg daily sales</span><span class="metric-val">' + fmtINR(mu28All) + '</span></li>' +
@@ -4122,11 +4228,12 @@
         var item = getItemById(selectedForecastId);
         if (!item) return;
         var a = analyzeItem(item, z);
-        var fc = runSeriesForecast(item.history, yesterday);
+        var fc = runSeriesForecast(item.history, histEnd);
+        var todaySoldSoFar = Number(item.soldToday) || 0;
 
         $("forecast-chart-title").textContent = item.name + " (" + item.unit + ")";
-        $("forecast-chart-sub").textContent = "Supplier: " + item.supplier + " · Lead " + a.leadTime + "d · Stock " + fmtNum(item.stock, 1) + " " + item.unit;
-        renderSvgChart(fc, item.unit, false);
+        $("forecast-chart-sub").textContent = "Supplier: " + item.supplier + " · Lead " + a.leadTime + "d · Stock " + fmtNum(item.stock, 1) + " " + item.unit + " · Today so far: " + fmtNum(todaySoldSoFar, 1) + " " + item.unit;
+        renderSvgChart(fc, item.unit, false, todaySoldSoFar);
 
         $("forecast-metrics-list").innerHTML =
           '<li><span class="metric-name">Avg daily sales</span><span class="metric-val">' + fmtNum(a.mu, 2) + ' ' + esc(item.unit) + '</span></li>' +
@@ -4140,12 +4247,13 @@
           : "Forecast error on last 7 days: N/A";
       }
 
-      function renderSvgChart(fc, unitLabel, isCurrency) {
+      function renderSvgChart(fc, unitLabel, isCurrency, todaySoFar) {
         var box = $("forecast-chart-box");
         if (!fc || !fc.valid) {
           box.innerHTML = '<div class="empty-state">No recent sales in the last 28 completed days to generate a forecast.</div>';
           return;
         }
+        var hasToday = Number.isFinite(todaySoFar) && todaySoFar >= 0;
         var W = 720, H = 300;
         var padL = isCurrency ? 68 : 48, padR = 20, padT = 22, padB = 38;
         var plotW = W - padL - padR, plotH = H - padT - padB;
@@ -4160,6 +4268,7 @@
           if (d.low < yMinRaw) yMinRaw = d.low;
           if (d.high > yMaxRaw) yMaxRaw = d.high;
         });
+        if (!isCurrency && hasToday && todaySoFar > yMaxRaw) yMaxRaw = todaySoFar;
 
         var yMin = isCurrency && Number.isFinite(yMinRaw) ? Math.max(0, yMinRaw * 0.8) : 0;
         var yMax = yMaxRaw <= yMin ? yMin + 10 : yMaxRaw * 1.12;
@@ -4167,8 +4276,9 @@
 
         function xAt(i) { return totalPts <= 1 ? padL : padL + (i / (totalPts - 1)) * plotW; }
         function yAt(v) { return padT + plotH - ((v - yMin) / ySpan) * plotH; }
+        function fmtVal(v) { return isCurrency ? fmtINR(v) : fmtNum(v, 1) + " " + unitLabel; }
 
-        var svg = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Sales history and 7-day forecast chart">'];
+        var svg = ['<svg id="forecast-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Sales history and 7-day forecast chart">'];
         for (var t = 0; t <= 4; t++) {
           var val = yMin + (ySpan * t) / 4;
           var y = yAt(val);
@@ -4197,8 +4307,30 @@
         var fcPts = [xAt(actLen - 1).toFixed(1) + ',' + yAt(lastAct.value).toFixed(1)];
         fc.forecast.forEach(function (d, i) { fcPts.push(xAt(actLen + i).toFixed(1) + ',' + yAt(d.value).toFixed(1)); });
         svg.push('<polyline fill="none" stroke="#0F766E" stroke-width="2.2" points="' + fcPts.join(' ') + '" />');
+
+        var hoverPts = [];
+        fc.actuals.forEach(function (d, i) {
+          hoverPts.push({ x: xAt(i), y: yAt(d.value), date: d.date, kind: "Actual", valStr: fmtVal(d.value), rangeStr: "" });
+        });
         fc.forecast.forEach(function (d, i) {
-          svg.push('<circle cx="' + xAt(actLen + i).toFixed(1) + '" cy="' + yAt(d.value).toFixed(1) + '" r="3" fill="#0F766E" />');
+          var fx = xAt(actLen + i), fy = yAt(d.value);
+          svg.push('<circle cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" r="3" fill="#0F766E" />');
+          hoverPts.push({ x: fx, y: fy, date: d.date, kind: "Forecast", valStr: fmtVal(d.value), rangeStr: "Range: " + fmtVal(d.low) + " – " + fmtVal(d.high) });
+        });
+
+        if (hasToday) {
+          var clampedY = Math.max(padT + 4, Math.min(padT + plotH - 2, yAt(todaySoFar)));
+          var todayLbl = todaySoFar < yMin ? "Today so far: " + fmtVal(todaySoFar) : "";
+          svg.push('<circle cx="' + todayX.toFixed(1) + '" cy="' + clampedY.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="#D97706" stroke-width="2.2" />');
+          if (todayLbl) {
+            svg.push('<text x="' + (todayX - 8).toFixed(1) + '" y="' + (clampedY - 4).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="600" fill="#B45309">' + esc(todayLbl) + '</text>');
+          }
+          hoverPts.push({ x: todayX, y: clampedY, date: getTodayStr(), kind: "Today so far", valStr: fmtVal(todaySoFar), rangeStr: "Partial day — click Close day in Billing to add to history" });
+        }
+
+        svg.push('<circle id="fc-hover-dot" cx="0" cy="0" r="5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2" style="display:none;pointer-events:none;" />');
+        hoverPts.forEach(function (pt, idx) {
+          svg.push('<circle class="fc-hit" data-idx="' + idx + '" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="10" fill="transparent" style="cursor:crosshair;" />');
         });
 
         var labelIndices = [0, 7, 14, 21, actLen - 1, totalPts - 1];
@@ -4212,7 +4344,60 @@
         });
 
         svg.push('<text x="' + padL + '" y="' + (padT - 7) + '" font-size="11" fill="#78716C">' + esc(isCurrency ? '₹ / day' : unitLabel + ' / day') + '</text></svg>');
+        svg.push('<div id="forecast-tooltip" class="chart-tooltip hidden"></div>');
         box.innerHTML = svg.join("");
+
+        var svgEl = $("forecast-svg");
+        var tipEl = $("forecast-tooltip");
+        var dotEl = $("fc-hover-dot");
+        if (svgEl && tipEl) {
+          svgEl.addEventListener("mousemove", function (e) {
+            var hit = e.target && e.target.closest ? e.target.closest(".fc-hit") : null;
+            if (!hit) {
+              var rect = svgEl.getBoundingClientRect();
+              var mx = ((e.clientX - rect.left) / (rect.width || 1)) * W;
+              var my = ((e.clientY - rect.top) / (rect.height || 1)) * H;
+              var best = null, bestDist = 26;
+              hoverPts.forEach(function (pt) {
+                var d = Math.hypot(pt.x - mx, pt.y - my);
+                if (d < bestDist) { bestDist = d; best = pt; }
+              });
+              if (!best) {
+                tipEl.classList.add("hidden");
+                if (dotEl) dotEl.style.display = "none";
+                return;
+              }
+              showTip(best);
+              return;
+            }
+            var pt = hoverPts[parseInt(hit.getAttribute("data-idx"), 10)];
+            if (pt) showTip(pt);
+          });
+          svgEl.addEventListener("mouseleave", function () {
+            tipEl.classList.add("hidden");
+            if (dotEl) dotEl.style.display = "none";
+          });
+        }
+
+        function showTip(pt) {
+          var rect = svgEl.getBoundingClientRect();
+          var boxRect = box.getBoundingClientRect();
+          var px = (pt.x / W) * rect.width + (rect.left - boxRect.left) + box.scrollLeft;
+          var py = (pt.y / H) * rect.height + (rect.top - boxRect.top);
+          var clampedPx = Math.max(85, Math.min((box.scrollWidth || 500) - 85, px));
+          tipEl.style.left = clampedPx.toFixed(1) + "px";
+          tipEl.style.top = Math.max(52, py).toFixed(1) + "px";
+          tipEl.innerHTML = '<strong>' + esc(fmtDateShort(pt.date)) + ' · ' + esc(pt.kind) + '</strong>' +
+            '<span>' + esc(pt.valStr) + '</span>' +
+            (pt.rangeStr ? '<span class="chart-tooltip-range">' + esc(pt.rangeStr) + '</span>' : '');
+          tipEl.classList.remove("hidden");
+          if (dotEl) {
+            dotEl.setAttribute("cx", pt.x.toFixed(1));
+            dotEl.setAttribute("cy", pt.y.toFixed(1));
+            dotEl.setAttribute("fill", pt.kind === "Today so far" ? "#D97706" : (pt.kind === "Actual" ? "#1C1917" : "#0F766E"));
+            dotEl.style.display = "";
+          }
+        }
       }
 
       /* ---------------------------------------------------------------
@@ -4258,6 +4443,8 @@
             '<td class="num">' + fmtCost(it.unitCost) + '</td>' +
             '<td class="num">' + fmtCost(it.sellingPrice) + '</td>' +
             '<td class="num">' + fmtNum(marginPct, 1) + '%</td>' +
+            '<td class="num">' + fmtNum(a.mu, 1) + '</td>' +
+            '<td class="num">' + fmtNum(a.leadTime, 0) + '</td>' +
             '<td>' + esc(it.supplier) + '</td>' +
             '<td class="num">' + fmtNum(a.rop, 1) + '</td>' +
             '<td class="num">' + formatCover(a) + '</td>' +
@@ -4267,7 +4454,7 @@
         }).join("");
 
         $("items-table-wrap").innerHTML =
-          '<table><thead><tr><th>Name</th><th class="num">Stock</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin %</th><th>Supplier</th><th class="num">ROP</th><th class="num">Cover</th><th>Status</th><th class="num">Actions</th></tr></thead><tbody>' + rows + '</tbody></table>';
+          '<table><thead><tr><th>Name</th><th class="num">Stock</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin %</th><th class="num">Avg/day</th><th class="num">Lead time (d)</th><th>Supplier</th><th class="num">ROP</th><th class="num">Cover</th><th>Status</th><th class="num">Actions</th></tr></thead><tbody>' + rows + '</tbody></table>';
       }
 
       function openItemModal(item) {
@@ -4487,7 +4674,7 @@
         var lastBill = lastSavedBillId ? state.bills.find(function (b) { return b.id === lastSavedBillId; }) : null;
         if (lastBill) {
           banner.innerHTML =
-            '<span>Saved <strong>' + esc(lastBill.invoiceNo) + '</strong> (' + fmtINR(lastBill.total) + ', ' + esc(lastBill.paymentMode) + ') for ' + esc(lastBill.customerName) + '.</span>' +
+            '<span>Saved <strong>' + esc(lastBill.invoiceNo) + '</strong> (' + fmtINR(lastBill.total) + ', ' + esc(lastBill.paymentMode) + ') for ' + esc(lastBill.customerName) + '. Stock updated. Restock plan recalculated.</span>' +
             '<button type="button" class="btn btn-sm copy-saved-bill-btn" data-id="' + esc(lastBill.id) + '">Copy bill text</button>';
           banner.classList.remove("hidden");
         } else {
@@ -4607,8 +4794,11 @@
         billCustomerId = "";
         billPayMode = "Cash";
         saveState(state);
+        renderToday();
+        renderItems();
+        renderRestock();
         renderBilling();
-        showToast("Saved " + invNo + " for " + fmtINR(newBill.total) + ".");
+        showToast("Stock updated. Restock plan recalculated.");
       }
 
       function voidBill(billId) {
@@ -5023,6 +5213,7 @@
           selectedCustomerId = null;
           lastSavedBillId = null;
           selectedForecastId = "all";
+          $("close-day-banner").classList.add("hidden");
           syncStoreIdentity();
           $("reset-modal").classList.add("hidden");
           renderActiveTab();
@@ -5143,6 +5334,58 @@
         });
         $("save-bill-btn").addEventListener("click", saveCurrentBill);
 
+        // Close day: append soldToday to history, clear counters, recalculate forecasts/ROPs/backtests
+        $("close-day-btn").addEventListener("click", function () {
+          var prevEnd = getHistoryEndDate();
+          var before = {};
+          state.items.forEach(function (it) {
+            var fc0 = runSeriesForecast(it.history, prevEnd);
+            var a0 = analyzeItem(it, getZValue());
+            before[it.id] = {
+              total7: fc0.valid ? fc0.forecast.reduce(function (s, p) { return s + p.value; }, 0) : 0,
+              rop: a0.rop,
+              mape: fc0.valid && fc0.mape !== null ? fc0.mape : null
+            };
+          });
+
+          var nextEnd = addDaysStr(prevEnd, 1);
+          var soldItemsToday = 0;
+          state.items.forEach(function (it) {
+            var sold = Math.max(0, Number(it.soldToday) || 0);
+            if (sold > 0) soldItemsToday += 1;
+            it.history.push(sold);
+            if (it.history.length > 60) it.history = it.history.slice(-60);
+            it.soldToday = 0;
+          });
+          state.historyEndDate = nextEnd;
+
+          var changedCount = 0;
+          state.items.forEach(function (it) {
+            var fc1 = runSeriesForecast(it.history, nextEnd);
+            var a1 = analyzeItem(it, getZValue());
+            var total7New = fc1.valid ? fc1.forecast.reduce(function (s, p) { return s + p.value; }, 0) : 0;
+            var mapeNew = fc1.valid && fc1.mape !== null ? fc1.mape : null;
+            var old = before[it.id];
+            if (Math.abs(total7New - old.total7) > 0.01 || Math.abs(a1.rop - old.rop) > 0.01 || mapeNew !== old.mape) {
+              changedCount += 1;
+            }
+          });
+
+          saveState(state);
+          renderToday();
+          renderItems();
+          renderRestock();
+          renderForecast();
+          renderBilling();
+
+          var msg = "Day closed (" + soldItemsToday + " items had sales today). Recalculated all forecasts, reorder points, and backtest errors — " +
+            changedCount + " of " + state.items.length + " items' forecasts changed.";
+          var cb = $("close-day-banner");
+          cb.textContent = msg;
+          cb.classList.remove("hidden");
+          showToast("Day closed. " + changedCount + " item forecasts updated.");
+        });
+
         // Quick entry parser in Billing
         document.querySelectorAll(".example-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -5223,7 +5466,7 @@
           restockTimer = setTimeout(function () {
             restockLoading = false;
             btn.disabled = false;
-            btn.textContent = "Recalculate";
+            btn.textContent = "Forecast & Restock";
             renderRestock();
           }, 1200);
         });
