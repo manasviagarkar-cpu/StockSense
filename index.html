@@ -1437,6 +1437,7 @@
               <div id="menu-dropdown" class="menu-dropdown" role="menu">
                 <button type="button" id="menu-upload-csv-btn" class="menu-item" role="menuitem">Upload CSV</button>
                 <button type="button" id="menu-download-csv-btn" class="menu-item" role="menuitem">Download sample CSV</button>
+                <button type="button" id="menu-start-fresh-btn" class="menu-item" role="menuitem">Start fresh (clear demo)</button>
                 <button type="button" id="reset-data-btn" class="menu-item" role="menuitem">Reset demo data</button>
               </div>
             </div>
@@ -1463,6 +1464,9 @@
             <button type="button" id="strip-sales-scan-btn" class="btn btn-sm">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
               Scan Sales Bill
+            </button>
+            <button type="button" id="strip-start-fresh-btn" class="btn btn-sm" title="Remove sample demo items to start with your own scanned bills">
+              Start Fresh
             </button>
           </div>
         </section>
@@ -1640,7 +1644,10 @@
                 <h2 class="section-title">Sales</h2>
                 <p class="section-sub">Log sales via form, rule parser, or AI parser. Every entry updates stock and forecasts immediately.</p>
               </div>
-              <span class="tag" id="sales-mode-tag">Demo AI (offline simulation)</span>
+              <div class="row-wrap">
+                <button type="button" id="sales-close-day-btn" class="btn btn-sm scan-btn-soft" title="Move today's logged sales into history and recalculate all forecasts">Close day</button>
+                <span class="tag" id="sales-mode-tag">Demo AI (offline simulation)</span>
+              </div>
             </div>
 
             <div class="grid-2" style="margin-bottom:14px;">
@@ -3402,6 +3409,7 @@
       orderedRecords: [],
       purchaseList: [],
       scanHistory: [],
+      startedFresh: false,
       lastRefreshed: fmtTimeHHMM(new Date())
     };
   }
@@ -3426,7 +3434,7 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+        if (parsed && Array.isArray(parsed.items) && (parsed.items.length > 0 || parsed.startedFresh === true)) {
           const st = {
             dataDate: typeof parsed.dataDate === "string" ? parsed.dataDate : todayISO(),
             serviceLevel: SERVICE_LEVELS[String(parsed.serviceLevel)] ? Number(parsed.serviceLevel) : 95,
@@ -3436,6 +3444,7 @@
             orderedRecords: Array.isArray(parsed.orderedRecords) ? parsed.orderedRecords : [],
             purchaseList: Array.isArray(parsed.purchaseList) ? parsed.purchaseList : [],
             scanHistory: Array.isArray(parsed.scanHistory) ? parsed.scanHistory : [],
+            startedFresh: Boolean(parsed.startedFresh),
             lastRefreshed: parsed.lastRefreshed || fmtTimeHHMM(new Date())
           };
           applyDayRollover(st);
@@ -3535,6 +3544,8 @@
         : "Live AI is not configured on this deployment";
       const strip = $("live-scan-strip");
       if (strip) strip.classList.toggle("visible", isLive);
+      const sfBtn = $("strip-start-fresh-btn");
+      if (sfBtn) sfBtn.style.display = state.items.length > 0 ? "inline-flex" : "none";
     }
   }
 
@@ -4172,7 +4183,26 @@
     $("items-count-label").textContent = filtered.length + " of " + bundle.metrics.length + " items";
 
     if (filtered.length === 0) {
-      $("items-table-wrap").innerHTML = '<div class="empty">' + (state.items.length === 0 ? "No items yet. Add an item or upload a file." : "No items match your search or status filter.") + '</div>';
+      if (state.items.length === 0) {
+        $("items-table-wrap").innerHTML =
+          '<div class="card" style="text-align:center;padding:28px 18px;">' +
+            '<h3 class="card-title" style="justify-content:center;margin-bottom:6px;">Your store is ready for real data</h3>' +
+            '<p class="subtext" style="margin:0 auto 14px;max-width:460px;">Scan or upload a supplier invoice PDF, take a photo of a handwritten bill, or import a CSV to populate your real inventory and start forecasting.</p>' +
+            '<div class="row-wrap" style="justify-content:center;">' +
+              '<button type="button" id="empty-scan-btn" class="btn btn-primary">Upload PDF / Scan Bill</button>' +
+              '<button type="button" id="empty-ai-btn" class="btn scan-btn-soft">Add with AI Text</button>' +
+              '<button type="button" id="empty-csv-btn" class="btn">Import CSV</button>' +
+            '</div>' +
+          '</div>';
+        const es = $("empty-scan-btn");
+        if (es) es.addEventListener("click", function () { openScanDocumentModal({ mode: "inventory" }); });
+        const ea = $("empty-ai-btn");
+        if (ea) ea.addEventListener("click", function () { openAiInventoryModal(); });
+        const ec = $("empty-csv-btn");
+        if (ec) ec.addEventListener("click", function () { $("items-csv-input").click(); });
+      } else {
+        $("items-table-wrap").innerHTML = '<div class="empty">No items match your search or status filter.</div>';
+      }
       return;
     }
 
@@ -5783,8 +5813,8 @@
     {
       tab: "Dashboard",
       target: "#mode-live-btn",
-      title: "Live AI & Demo Mode",
-      desc: "Toggle between Live AI (powered by Gemini via the server) and offline Demo simulation anytime. Click the R avatar menu to reset demo data."
+      title: "Live AI Scanning & Start Fresh",
+      desc: "In Live mode, upload supplier PDFs or snap photos of handwritten bills and customer receipts. Open the R menu anytime to Start Fresh with your own store data."
     }
   ];
 
@@ -6010,9 +6040,17 @@
       const unitCost = Number.isFinite(Number(r.unitCost)) && Number(r.unitCost) > 0
         ? Math.round(Number(r.unitCost) * 100) / 100
         : (matched ? matched.unitCost : 0);
-      const sellingPrice = Number.isFinite(Number(r.sellingPrice)) && Number(r.sellingPrice) > 0
-        ? Math.round(Number(r.sellingPrice) * 100) / 100
-        : (matched ? matched.sellingPrice : Math.round((unitCost > 0 ? unitCost * 1.15 : 50) * 100) / 100);
+      const rawSp = Number(r.sellingPrice);
+      let mrpEstimated = false;
+      let sellingPrice;
+      if (Number.isFinite(rawSp) && rawSp > 0 && !(mode === "inventory" && unitCost > 0 && rawSp <= unitCost)) {
+        sellingPrice = Math.round(rawSp * 100) / 100;
+      } else if (matched && matched.sellingPrice > unitCost) {
+        sellingPrice = matched.sellingPrice;
+      } else {
+        sellingPrice = Math.round((unitCost > 0 ? unitCost * 1.15 : 50) * 100) / 100;
+        mrpEstimated = true;
+      }
       const avgDailySales = Number.isFinite(Number(r.avgDailySales)) && Number(r.avgDailySales) > 0 ? Number(r.avgDailySales) : (matched ? matched.avgDailySales : 2);
       const leadTimeDays = Number.isFinite(Number(r.leadTimeDays)) && Number(r.leadTimeDays) >= 0 ? Math.round(Number(r.leadTimeDays)) : (matched ? matched.leadTimeDays : 2);
       const packSize = Number.isFinite(Number(r.packSize)) && Number(r.packSize) >= 1 ? Math.round(Number(r.packSize)) : (matched ? matched.packSize : 10);
@@ -6029,6 +6067,7 @@
         quantity: qty,
         unitCost: unitCost,
         sellingPrice: sellingPrice,
+        mrpEstimated: mrpEstimated,
         avgDailySales: avgDailySales,
         leadTimeDays: leadTimeDays,
         packSize: packSize,
@@ -6430,6 +6469,13 @@
           renderTable();
         });
         tdPrice.appendChild(priceInp);
+        if (scanMode === "inventory" && !r.matchedItemId) {
+          const mrpHint = document.createElement("div");
+          mrpHint.className = "subtext";
+          mrpHint.style.fontSize = "10.5px";
+          mrpHint.textContent = "Est. MRP " + fmtRs(r.sellingPrice > r.unitCost ? r.sellingPrice : Math.round(r.unitCost * 1.15 * 100) / 100);
+          tdPrice.appendChild(mrpHint);
+        }
         tr.appendChild(tdPrice);
 
         const tdTot = document.createElement("td");
@@ -6624,7 +6670,7 @@
             const newId = slugId(r.name, usedIds);
             const avgD = Math.max(0.5, Number(r.avgDailySales) || 2);
             const cost = r.unitCost > 0 ? r.unitCost : 50;
-            const sp = r.sellingPrice > 0 ? r.sellingPrice : Math.round(cost * 1.15 * 100) / 100;
+            const sp = (r.sellingPrice > cost) ? r.sellingPrice : Math.round(cost * 1.15 * 100) / 100;
             state.items.push({
               id: newId,
               name: r.name,
@@ -6713,6 +6759,88 @@
     if (itemsScanBtn) itemsScanBtn.addEventListener("click", function () { openScanDocumentModal({ mode: "inventory" }); });
     const salesScanBtn = $("sales-scan-btn");
     if (salesScanBtn) salesScanBtn.addEventListener("click", function () { openScanDocumentModal({ mode: "sales" }); });
+
+    function promptStartFresh() {
+      confirmInPage(
+        "Start fresh with your own store",
+        "Clear the 22 sample demo items, sales ledger, and purchase list so you can add your own inventory via PDF invoices, bill photos, CSV, or AI text?",
+        "Clear demo & start fresh",
+        function () {
+          state = {
+            dataDate: todayISO(),
+            serviceLevel: state.serviceLevel || 95,
+            budget: state.budget || DEFAULT_BUDGET,
+            items: [],
+            ledger: [],
+            orderedRecords: [],
+            purchaseList: [],
+            scanHistory: [],
+            startedFresh: true,
+            lastRefreshed: fmtTimeHHMM(new Date())
+          };
+          selectedForecastId = "ALL";
+          convPreview = null;
+          lastWhatChanged = null;
+          lastSaleNote = "";
+          restockReady = false;
+          commentaryState = { loading: false, data: null, stale: false };
+          saveState();
+          updateModeTags();
+          renderActiveTab();
+          switchTab("Items");
+          showToast("Demo data cleared. Upload a PDF invoice or scan a bill to add your real stock.");
+        },
+        true
+      );
+    }
+
+    const menuStartFresh = $("menu-start-fresh-btn");
+    if (menuStartFresh) menuStartFresh.addEventListener("click", function () { menuDd.classList.remove("open"); promptStartFresh(); });
+    const stripStartFresh = $("strip-start-fresh-btn");
+    if (stripStartFresh) stripStartFresh.addEventListener("click", promptStartFresh);
+
+    const closeDayBtn = $("sales-close-day-btn");
+    if (closeDayBtn) {
+      closeDayBtn.addEventListener("click", function () {
+        if (state.items.length === 0) {
+          showToast("No items in your store yet.", "warn");
+          return;
+        }
+        const totalToday = state.items.reduce(function (s, it) { return s + (Number(it.todayUnits) || 0); }, 0);
+        if (totalToday <= 0) {
+          showToast("No sales logged today yet. Record a sale or scan a customer bill first.", "warn");
+          return;
+        }
+        confirmInPage(
+          "Close day & update history",
+          "Append today's logged sales (" + fmtQty(totalToday) + " units) into each item's daily history, reset today's counters to 0, and recalculate all forecasts and reorder points?",
+          "Close day",
+          function () {
+            const before = buildAllMetrics();
+            let movedCount = 0;
+            state.items.forEach(function (it) {
+              if (!Array.isArray(it.history)) it.history = new Array(60).fill(0);
+              it.history.push(Number(it.todayUnits) || 0);
+              while (it.history.length > 60) it.history.shift();
+              it.todayUnits = 0;
+            });
+            state.dataDate = todayISO();
+            markDataRefreshed();
+            const after = buildAllMetrics();
+            after.metrics.forEach(function (am) {
+              const bm = before.byId[am.item.id];
+              if (!bm) return;
+              if (Math.abs(am.forecast.total7 - bm.forecast.total7) > 0.05) movedCount++;
+            });
+            lastSaleNote = "Day closed at " + state.lastRefreshed + " · " + movedCount + " forecast(s) updated";
+            commentaryState.stale = true;
+            renderActiveTab();
+            showToast("Day closed. Today's sales saved to history — " + movedCount + " item forecast(s) changed.");
+          },
+          false
+        );
+      });
+    }
 
     // Header menu
     const menuBtn = $("menu-btn");
