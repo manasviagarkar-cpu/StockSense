@@ -1091,6 +1091,206 @@
     .scan-edit-name { width: 138px; }
     .scan-edit-sel { max-width: 155px; height: 30px; padding: 2px 6px; border: 1px solid var(--border-strong); border-radius: 7px; font-size: 12px; background: #FFFFFF; color: var(--ink); }
 
+    /* Welcome & Live Data Setup Overlay */
+    .onboard-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(169, 224, 124, 0.25) 0%, rgba(16, 48, 24, 0.72) 55%),
+        rgba(12, 34, 18, 0.78);
+      backdrop-filter: blur(6px);
+      overflow-y: auto;
+    }
+    .onboard-backdrop.open { display: flex; }
+    .onboard-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FAFBF6;
+      border: 1.5px solid #CFE1BE;
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 26px 64px rgba(8, 26, 14, 0.42);
+      position: relative;
+    }
+    .onboard-card.wide { max-width: 980px; }
+    .onboard-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .onboard-close.visible { display: inline-flex; }
+    .onboard-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .onboard-brand-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+    .onboard-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #132215;
+    }
+    .onboard-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+    .onboard-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .onboard-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .mode-pick-card {
+      text-align: left;
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .mode-pick-card:hover {
+      border-color: var(--forest);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(23, 75, 39, 0.12);
+    }
+    .mode-pick-card.live-card {
+      background: linear-gradient(155deg, #F0F8E9 0%, #E1F1D5 100%);
+      border-color: #9CC782;
+    }
+    .mode-pick-card.live-card:hover { border-color: var(--forest); }
+    .mode-pick-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .mode-pick-card.live-card .mode-pick-badge {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+    .mode-pick-title { font-size: 18px; font-weight: 800; color: #132215; }
+    .mode-pick-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.45; }
+    .mode-pick-cta {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    /* Live Setup 3-Column Options */
+    .live-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .live-opt-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .live-opt-head { display: flex; align-items: center; gap: 9px; }
+    .live-opt-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--sage-soft);
+      color: var(--forest);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .live-opt-title { font-size: 14.5px; font-weight: 800; color: #132215; line-height: 1.2; }
+    .live-opt-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+    .live-opt-actions { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
+    .format-box {
+      background: #F4F7EE;
+      border: 1px dashed #8BB178;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .format-box-title { font-size: 12.5px; font-weight: 800; color: var(--forest); margin-bottom: 5px; }
+    .format-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      white-space: pre;
+      color: #16301B;
+    }
+    .onboard-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+    @media (max-width: 860px) { .live-opt-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .onboard-card { padding: 20px 16px; border-radius: 16px; }
+      .onboard-inputs, .onboard-mode-grid { grid-template-columns: 1fr; }
+      .onboard-title { font-size: 22px; }
+    }
+
     /* Toast */
     .toast-wrap {
       position: fixed;
@@ -1385,12 +1585,12 @@
             </button>
             <div>
               <h1 class="greeting-title">
-                Hello, Shop Owner!
+                <span id="greeting-name-text">Hello, Shop Owner!</span>
                 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-6.5V4a1.5 1.5 0 0 1 3 0v8m0-5.5a1.5 1.5 0 0 1 3 0V13m0-3a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5H12a6.5 6.5 0 0 1-5.6-3.2L4.2 14a1.5 1.5 0 0 1 2.4-1.8L8 14" fill="#F8C84A" stroke="#C58812" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </h1>
-              <p class="greeting-sub">Here&#39;s your store health at a glance</p>
+              <p class="greeting-sub" id="greeting-sub-text">Here&#39;s your store health at a glance</p>
             </div>
           </div>
 
@@ -1437,6 +1637,11 @@
               <div id="menu-dropdown" class="menu-dropdown" role="menu">
                 <button type="button" id="menu-upload-csv-btn" class="menu-item" role="menuitem">Upload CSV</button>
                 <button type="button" id="menu-download-csv-btn" class="menu-item" role="menuitem">Download sample CSV</button>
+                <button type="button" id="menu-setup-btn" class="menu-item" role="menuitem">Change name / mode setup</button>
+                <button type="button" id="menu-connect-data-btn" class="menu-item" role="menuitem">Live data sources</button>
+                <button type="button" id="menu-backup-btn" class="menu-item" role="menuitem">Backup store (JSON)</button>
+                <button type="button" id="menu-restore-btn" class="menu-item" role="menuitem">Restore backup (JSON)</button>
+                <input type="file" id="backup-file-input" accept=".json,application/json" class="sr-only" />
                 <button type="button" id="menu-start-fresh-btn" class="menu-item" role="menuitem">Start fresh (clear demo)</button>
                 <button type="button" id="reset-data-btn" class="menu-item" role="menuitem">Reset demo data</button>
               </div>
@@ -1464,6 +1669,9 @@
             <button type="button" id="strip-sales-scan-btn" class="btn btn-sm">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
               Scan Sales Bill
+            </button>
+            <button type="button" id="strip-connect-data-btn" class="btn btn-sm" title="Upload files, connect device, or connect database">
+              Connect Data
             </button>
             <button type="button" id="strip-start-fresh-btn" class="btn btn-sm" title="Remove sample demo items to start with your own scanned bills">
               Start Fresh
@@ -1905,6 +2113,151 @@
   </div>
 
   <!-- In-page Modal -->
+  <!-- Welcome & Live Data Setup Overlay -->
+  <div id="onboard-backdrop" class="onboard-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+    <div id="onboard-card" class="onboard-card">
+      <button type="button" id="onboard-close-btn" class="onboard-close" aria-label="Close setup">&times;</button>
+
+      <!-- STEP 1: Name + Mode Choice -->
+      <div id="onboard-step-1">
+        <div class="onboard-brand">
+          <svg width="36" height="28" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+            <rect x="7" y="16" width="32" height="17" rx="2" fill="#E8F4DE" stroke="#174B27" stroke-width="2" />
+            <rect x="13" y="21" width="9" height="8" rx="1" fill="#82B66A" />
+            <rect x="25" y="20" width="9" height="13" rx="1" fill="#5D9249" />
+            <path d="M5 10L9 4H37L41 10V15C41 17 39 18 37 18C35 18 33 17 33 15C33 17 31 18 29 18C27 18 25 17 25 15C25 17 23 18 21 18C19 18 17 17 17 15C17 17 15 18 13 18C11 18 9 17 9 15C9 17 7 18 5 18V10Z" fill="#174B27" />
+          </svg>
+          <span class="onboard-brand-text">StockSense</span>
+        </div>
+        <h2 id="onboard-title" class="onboard-title">Welcome! What should we call you?</h2>
+        <p class="onboard-sub">Enter your name and choose how you want to explore StockSense. Try sample data in <strong>Demo Mode</strong>, or connect your real store files, device, or database in <strong>Live Mode</strong>.</p>
+
+        <div class="onboard-inputs">
+          <div class="field">
+            <label for="onboard-name-input">Your name *</label>
+            <input type="text" id="onboard-name-input" class="input" placeholder="e.g. Manasvi, Ramesh" maxlength="40" autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="onboard-store-input">Store name (optional)</label>
+            <input type="text" id="onboard-store-input" class="input" placeholder="e.g. Shree Kirana Store" maxlength="60" />
+          </div>
+        </div>
+        <div id="onboard-step1-err" class="notice notice-err" style="display:none;margin-bottom:12px;"></div>
+
+        <div class="onboard-mode-grid">
+          <button type="button" id="pick-demo-mode-btn" class="mode-pick-card">
+            <span class="mode-pick-badge">Instant Preview</span>
+            <span class="mode-pick-title">Demo Mode</span>
+            <span class="mode-pick-desc">Opens immediately with <strong>22 pre-loaded kirana items</strong>, 60 days of sample sales history, forecasts, and budget-aware restocking. Nothing leaves your browser.</span>
+            <span class="mode-pick-cta">Open Demo Store &rarr;</span>
+          </button>
+
+          <button type="button" id="pick-live-mode-btn" class="mode-pick-card live-card">
+            <span class="mode-pick-badge" id="onboard-live-badge">Your Real Data</span>
+            <span class="mode-pick-title">Live Mode</span>
+            <span class="mode-pick-desc">Bring your own inventory! <strong>Upload CSV/PDF/bill photos</strong>, <strong>connect with your device</strong>, or <strong>connect a database / Google Sheet</strong> and generate forecasts from your real numbers.</span>
+            <span class="mode-pick-cta">Set Up Live Data &rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Live Mode Data Setup -->
+      <div id="onboard-step-2" style="display:none;">
+        <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;padding-right:36px;">
+          <h2 class="onboard-title" style="font-size:22px;margin:0;" id="live-setup-heading">Set up your Live store data</h2>
+          <span class="tag" id="live-setup-ai-tag">Checking AI status...</span>
+        </div>
+        <p class="onboard-sub" style="margin-bottom:14px;">Choose how to load or connect your inventory. StockSense validates your data and calculates reorder points, safety stock, 7-day forecasts, and budget plans immediately.</p>
+
+        <div class="live-opt-grid">
+          <!-- Option 1: Upload Files -->
+          <div class="live-opt-card">
+            <div class="live-opt-head">
+              <div class="live-opt-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+              </div>
+              <div class="live-opt-title">Upload Files &amp; Generate</div>
+            </div>
+            <div class="live-opt-desc">Upload supplier invoice PDFs, bill photos, CSV spreadsheets, or restore a JSON backup. You can also paste messy text notes to generate SKUs with AI.</div>
+            <div class="live-opt-actions">
+              <button type="button" id="setup-upload-pdf-btn" class="btn btn-primary btn-sm">Upload PDF / Bill Photo</button>
+              <button type="button" id="setup-upload-csv-btn" class="btn btn-sm scan-btn-soft">Upload CSV File</button>
+              <button type="button" id="setup-ai-notes-btn" class="btn btn-sm">Generate from Text Notes (AI)</button>
+              <button type="button" id="setup-restore-json-btn" class="btn btn-sm">Restore JSON Backup</button>
+            </div>
+          </div>
+
+          <!-- Option 2: Connect with Device -->
+          <div class="live-opt-card">
+            <div class="live-opt-head">
+              <div class="live-opt-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="live-opt-title">Connect with Device</div>
+            </div>
+            <div class="live-opt-desc">Link a CSV or JSON file directly from your computer/phone, scan bills using your device camera, and pin offline storage on this device.</div>
+            <div id="setup-device-status" class="subtext" style="font-weight:600;color:var(--forest);">Status: Local browser storage active</div>
+            <div class="live-opt-actions">
+              <button type="button" id="setup-device-link-btn" class="btn btn-primary btn-sm">Link File on Device</button>
+              <button type="button" id="setup-device-save-btn" class="btn btn-sm scan-btn-soft" disabled>Save Updates to File</button>
+              <button type="button" id="setup-device-cam-btn" class="btn btn-sm">Scan with Device Camera</button>
+              <button type="button" id="setup-device-persist-btn" class="btn btn-sm">Pin Storage on Device</button>
+            </div>
+          </div>
+
+          <!-- Option 3: Connect with Database -->
+          <div class="live-opt-card">
+            <div class="live-opt-head">
+              <div class="live-opt-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div class="live-opt-title">Connect with Database</div>
+            </div>
+            <div class="live-opt-desc">Pull live inventory from a published Google Sheet CSV URL or sync JSON snapshots with your own REST database endpoint.</div>
+            <div class="field">
+              <label for="setup-db-url-input">Google Sheet CSV or Database JSON URL</label>
+              <input type="url" id="setup-db-url-input" class="input input-sm" placeholder="https://docs.google.com/.../export?format=csv" />
+            </div>
+            <div class="live-opt-actions">
+              <button type="button" id="setup-db-pull-btn" class="btn btn-primary btn-sm">Pull Data from URL</button>
+              <button type="button" id="setup-db-push-btn" class="btn btn-sm scan-btn-soft">Push Snapshot (POST JSON)</button>
+              <button type="button" id="setup-db-schema-btn" class="btn btn-sm">Copy SQL Schema</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="setup-notice" class="notice" style="display:none;margin-bottom:12px;"></div>
+
+        <!-- Required File Format Guide -->
+        <div class="format-box">
+          <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+            <div class="format-box-title">Required Data Format (to upload or generate your inventory)</div>
+            <div class="row-wrap">
+              <button type="button" id="setup-dl-template-btn" class="btn btn-sm">Download Sample CSV</button>
+              <button type="button" id="setup-copy-format-btn" class="btn btn-sm">Copy CSV Header</button>
+              <button type="button" id="setup-dl-json-schema-btn" class="btn btn-sm">Download JSON Template</button>
+            </div>
+          </div>
+          <div class="subtext" style="margin-bottom:6px;">
+            <strong>Supported files:</strong> <code>.csv</code> (Excel / Google Sheets), <code>.pdf</code> (supplier invoices &amp; customer bills up to 3.5 MB), <code>.jpg/.png/.webp</code> (bill photos &amp; handwritten parchis), <code>.json</code> (StockSense backup).
+            Units must be <code>kg</code>, <code>pcs</code>, or <code>L</code>.
+          </div>
+          <div class="format-code" id="setup-format-preview">name,category,unit,stock,unitCost,sellingPrice,avgDailySales,leadTimeDays,packSize,supplier,expiryInDays,aliases
+Rice (Sona Masoori),Grains,kg,30,52,60,18,2,25,Shree Traders,,rice|chawal
+Milk 500 ml,Dairy,pcs,35,26,28,40,1,10,Local Dairy,2,milk|doodh</div>
+        </div>
+
+        <div class="onboard-foot">
+          <button type="button" id="setup-back-btn" class="btn btn-sm">&larr; Back</button>
+          <div class="row-wrap">
+            <button type="button" id="setup-start-empty-btn" class="btn btn-sm">Start Empty (Clear Demo)</button>
+            <button type="button" id="setup-enter-app-btn" class="btn btn-primary btn-sm">Open Live Dashboard &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-wrap" class="toast-wrap" aria-live="polite" aria-atomic="true"></div>
   <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-box" class="modal">
@@ -3151,6 +3504,7 @@
   let currentMode = "demo";
   let modeExplicitlySaved = false;
   let liveAvailable = false;
+  let liveProbeError = "";
   let liveProviderName = "";
 
   function getModeLabel() {
@@ -3410,6 +3764,9 @@
       purchaseList: [],
       scanHistory: [],
       startedFresh: false,
+      ownerName: "",
+      storeName: "",
+      onboarded: false,
       lastRefreshed: fmtTimeHHMM(new Date())
     };
   }
@@ -3445,6 +3802,9 @@
             purchaseList: Array.isArray(parsed.purchaseList) ? parsed.purchaseList : [],
             scanHistory: Array.isArray(parsed.scanHistory) ? parsed.scanHistory : [],
             startedFresh: Boolean(parsed.startedFresh),
+            ownerName: typeof parsed.ownerName === "string" ? parsed.ownerName : "",
+            storeName: typeof parsed.storeName === "string" ? parsed.storeName : "",
+            onboarded: Boolean(parsed.onboarded),
             lastRefreshed: parsed.lastRefreshed || fmtTimeHHMM(new Date())
           };
           applyDayRollover(st);
@@ -3538,15 +3898,31 @@
       demoBtn.setAttribute("aria-pressed", String(!isLive));
       liveBtn.classList.toggle("active", isLive);
       liveBtn.setAttribute("aria-pressed", String(isLive));
-      liveBtn.disabled = !liveAvailable;
+      liveBtn.disabled = false;
       liveBtn.title = liveAvailable
         ? "Provider: " + (liveProviderName || "configured")
-        : "Live AI is not configured on this deployment";
+        : (liveProbeError || "Click to check & enable Live AI (/api/llm)");
       const strip = $("live-scan-strip");
       if (strip) strip.classList.toggle("visible", isLive);
       const sfBtn = $("strip-start-fresh-btn");
       if (sfBtn) sfBtn.style.display = state.items.length > 0 ? "inline-flex" : "none";
     }
+    const gEl = $("greeting-name-text");
+    const subEl = $("greeting-sub-text");
+    const avEl = $("menu-btn");
+    const nm = (state.ownerName || "").trim();
+    if (gEl) gEl.textContent = nm ? ("Hello, " + nm + "!") : "Hello, Shop Owner!";
+    if (subEl) {
+      const modeTxt = (currentMode === "live" && liveAvailable) ? "Live Mode" : (currentMode === "live" ? "Live Data Mode" : "Demo Mode");
+      subEl.textContent = state.storeName
+        ? (state.storeName + " · " + modeTxt + " · store health at a glance")
+        : ("Here's your store health at a glance (" + modeTxt + ")");
+    }
+    if (avEl) avEl.textContent = nm ? nm.charAt(0).toUpperCase() : "R";
+    const liveBadge = $("onboard-live-badge");
+    if (liveBadge) liveBadge.textContent = liveAvailable ? "Gemini AI Ready" : "Upload & Sync Data";
+    const liveTag = $("live-setup-ai-tag");
+    if (liveTag) liveTag.textContent = liveAvailable ? "Live Gemini AI Connected" : "Offline / File Import Mode";
   }
 
   /* ==================== MODAL (NO alert/confirm/prompt) ==================== */
@@ -4386,6 +4762,54 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function exportLedgerCsv() {
+    const header = "timestamp,itemId,itemName,quantity,unit,unitPrice,totalValue,source,note";
+    const byId = {};
+    state.items.forEach(function (it) { byId[it.id] = it.name; });
+    const lines = (state.ledger || []).map(function (e) {
+      return [
+        e.ts || "",
+        e.itemId || "",
+        byId[e.itemId] || e.itemId || "",
+        e.quantity || 0,
+        e.unit || "",
+        e.unitPrice || 0,
+        e.value || 0,
+        e.source || "",
+        e.rawText || ""
+      ].map(csvCell).join(",");
+    });
+    downloadFile("stocksense_sales_ledger_" + todayISO() + ".csv", [header].concat(lines).join("\n"));
+    showToast("Downloaded sales ledger (" + lines.length + " row(s)).");
+  }
+
+  function exportStoreBackup() {
+    const payload = JSON.stringify({ app: "StockSense", version: "2.0", exportedAt: new Date().toISOString(), state: state }, null, 2);
+    downloadFile("stocksense_backup_" + todayISO() + ".json", payload, "application/json;charset=utf-8;");
+    showToast("Store backup downloaded (" + state.items.length + " items).");
+  }
+
+  function validateBackupObject(parsed) {
+    const candidate = parsed && parsed.state && typeof parsed.state === "object" ? parsed.state : parsed;
+    if (!candidate || !Array.isArray(candidate.items)) return null;
+    const validItems = candidate.items.filter(function (it) {
+      return it && typeof it === "object" && typeof it.id === "string" && typeof it.name === "string";
+    });
+    if (validItems.length === 0 && candidate.startedFresh !== true) return null;
+    return {
+      dataDate: typeof candidate.dataDate === "string" ? candidate.dataDate : todayISO(),
+      serviceLevel: SERVICE_LEVELS[String(candidate.serviceLevel)] ? Number(candidate.serviceLevel) : 95,
+      budget: Number.isFinite(Number(candidate.budget)) ? Math.max(0, Math.min(MAX_BUDGET, Number(candidate.budget))) : DEFAULT_BUDGET,
+      items: validItems,
+      ledger: Array.isArray(candidate.ledger) ? candidate.ledger : [],
+      orderedRecords: Array.isArray(candidate.orderedRecords) ? candidate.orderedRecords : [],
+      purchaseList: Array.isArray(candidate.purchaseList) ? candidate.purchaseList : [],
+      scanHistory: Array.isArray(candidate.scanHistory) ? candidate.scanHistory : [],
+      startedFresh: Boolean(candidate.startedFresh || validItems.length === 0),
+      lastRefreshed: fmtTimeHHMM(new Date())
+    };
   }
 
   function exportItemsCsv() {
@@ -5338,16 +5762,20 @@
         '<div class="kpi-card"><div class="kpi-body"><div class="kpi-label">Money in Extra Stock</div><div class="kpi-val">' + fmtRs(extraVal) + '</div><div class="kpi-sub">Above 30 days left</div></div></div>' +
       '</div>' +
       '<div class="grid-2">' +
-        '<div class="card"><h3 class="card-title" style="margin-bottom:10px;">Top 5 Sellers (30 days)</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th class="num">Sold</th><th class="num">Est. Revenue</th></tr></thead><tbody>' +
+        '<div class="card"><h3 class="card-title" style="margin-bottom:10px;">Top 5 Sellers (30 days)</h3>' +
+          (top5.length === 0 ? '<div class="subtext">No items yet. Scan a bill or add items to track top sellers.</div>' :
+          '<div class="table-wrap"><table><thead><tr><th>Item</th><th class="num">Sold</th><th class="num">Est. Revenue</th></tr></thead><tbody>' +
           top5.map(function (r) {
             return "<tr><td><strong>" + escapeHtml(r.m.item.name) + '</strong></td><td class="num">' + escapeHtml(fmtQty(r.u30) + " " + r.m.item.unit) + '</td><td class="num">' + fmtRs(r.rev30) + "</td></tr>";
           }).join("") +
-        '</tbody></table></div></div>' +
-        '<div class="card"><h3 class="card-title" style="margin-bottom:10px;">5 Slowest Movers (Money Tied Up)</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th class="num">30d Sold</th><th class="num">Stock Value</th></tr></thead><tbody>' +
+        '</tbody></table></div>') + '</div>' +
+        '<div class="card"><h3 class="card-title" style="margin-bottom:10px;">5 Slowest Movers (Money Tied Up)</h3>' +
+          (slow5.length === 0 ? '<div class="subtext">No items yet.</div>' :
+          '<div class="table-wrap"><table><thead><tr><th>Item</th><th class="num">30d Sold</th><th class="num">Stock Value</th></tr></thead><tbody>' +
           slow5.map(function (r) {
             return "<tr><td><strong>" + escapeHtml(r.m.item.name) + '</strong></td><td class="num">' + escapeHtml(fmtQty(r.u30) + " " + r.m.item.unit) + '</td><td class="num">' + fmtRs(r.stockVal) + "</td></tr>";
           }).join("") +
-        '</tbody></table></div></div>' +
+        '</tbody></table></div>') + '</div>' +
       '</div>' +
       '<div class="card" style="margin-top:14px;">' +
         '<div class="card-head" style="margin-bottom:8px;">' +
@@ -5355,7 +5783,11 @@
             '<h3 class="card-title">Recent Bill &amp; PDF Scans</h3>' +
             '<div class="subtext">History of supplier invoices and customer bills applied via Live AI or Demo preview.</div>' +
           '</div>' +
-          '<button type="button" id="reports-scan-btn" class="btn btn-sm scan-btn-soft">Scan / Upload PDF</button>' +
+          '<div class="row-wrap">' +
+            '<button type="button" id="reports-export-ledger-btn" class="btn btn-sm">Export Sales CSV</button>' +
+            '<button type="button" id="reports-backup-btn" class="btn btn-sm">Backup JSON</button>' +
+            '<button type="button" id="reports-scan-btn" class="btn btn-sm scan-btn-soft">Scan / Upload PDF</button>' +
+          '</div>' +
         '</div>' +
         ((state.scanHistory && state.scanHistory.length > 0)
           ? '<div class="table-wrap"><table><thead><tr><th>Time</th><th>File</th><th>Type</th><th>Supplier</th><th class="num">Items</th><th class="num">Total</th><th>Source</th></tr></thead><tbody>' +
@@ -5375,6 +5807,10 @@
       '</div>';
     const rScanBtn = $("reports-scan-btn");
     if (rScanBtn) rScanBtn.addEventListener("click", function () { openScanDocumentModal({ mode: "inventory" }); });
+    const rLedBtn = $("reports-export-ledger-btn");
+    if (rLedBtn) rLedBtn.addEventListener("click", exportLedgerCsv);
+    const rBakBtn = $("reports-backup-btn");
+    if (rBakBtn) rBakBtn.addEventListener("click", exportStoreBackup);
   }
 
   function renderRestock(bundle) {
@@ -5480,35 +5916,38 @@
   function probeLiveEndpoint() {
     if (window.location.protocol === "file:") {
       liveAvailable = false;
+      liveProbeError = "Opened as a local file (file://). Open the app via http://localhost:3000 or your deployed Vercel URL to use Live AI.";
       currentMode = "demo";
       updateModeTags();
-      return;
+      return Promise.resolve(false);
     }
-    fetch("/api/llm", { method: "GET", headers: { accept: "application/json" } })
+    return fetch("/api/llm", { method: "GET", headers: { accept: "application/json" }, cache: "no-store" })
       .then(function (r) {
-        if (!r.ok) throw new Error("not ok");
+        if (!r.ok) throw new Error("Server returned HTTP " + r.status + " on /api/llm");
         return r.json();
       })
       .then(function (j) {
         if (j && j.configured === true) {
           liveAvailable = true;
           liveProviderName = j.provider || "gemini";
-          if (!modeExplicitlySaved) {
+          liveProbeError = "";
+          if (!modeExplicitlySaved && state.onboarded) {
             currentMode = "live";
-            saveMode();
           }
         } else {
           liveAvailable = false;
+          liveProbeError = "GEMINI_API_KEY is not configured on this server. Add GEMINI_API_KEY in your environment variables and restart/redeploy.";
           currentMode = "demo";
-          saveMode();
         }
         updateModeTags();
+        return liveAvailable;
       })
-      .catch(function () {
+      .catch(function (err) {
         liveAvailable = false;
+        liveProbeError = "Could not reach /api/llm (" + (err && err.message ? err.message : "network error") + ").";
         currentMode = "demo";
-        saveMode();
         updateModeTags();
+        return false;
       });
   }
 
@@ -6134,13 +6573,17 @@
     const wrap = document.createElement("div");
     wrap.className = "stack";
 
-    const isLiveNow = currentMode === "live" && liveAvailable;
+    function isLiveReady() { return currentMode === "live" && liveAvailable; }
     const statusBanner = document.createElement("div");
     statusBanner.className = "row-wrap";
     statusBanner.style.justifyContent = "space-between";
-    statusBanner.innerHTML =
-      '<div class="subtext">Upload a <strong>PDF invoice</strong>, <strong>bill photo</strong>, or <strong>handwritten parchi</strong> (English, Hindi, or Marathi).</div>' +
-      '<span class="tag">' + (isLiveNow ? ("Live Gemini AI (" + escapeHtml(liveProviderName || "gemini") + ")") : "Demo Mode (Switch to Live for real OCR)") + '</span>';
+    const statusSub = document.createElement("div");
+    statusSub.className = "subtext";
+    statusSub.innerHTML = "Upload a <strong>PDF invoice</strong>, <strong>bill photo</strong>, or <strong>handwritten parchi</strong> (English, Hindi, or Marathi).";
+    const statusTag = document.createElement("span");
+    statusTag.className = "tag";
+    statusBanner.appendChild(statusSub);
+    statusBanner.appendChild(statusTag);
     wrap.appendChild(statusBanner);
 
     // Mode pills
@@ -6194,7 +6637,7 @@
     demoBtn.textContent = "Load Sample Bill";
     dropBtns.appendChild(chooseBtn);
     dropBtns.appendChild(snapBtn);
-    if (!isLiveNow) dropBtns.appendChild(demoBtn);
+    dropBtns.appendChild(demoBtn);
     drop.appendChild(dropBtns);
     wrap.appendChild(fileInput);
     wrap.appendChild(camInput);
@@ -6303,9 +6746,33 @@
       box.appendChild(clearF);
       previewFileBox.appendChild(box);
       extractRow.style.display = "flex";
-      demoFallbackHint.textContent = isLiveNow
+      demoFallbackHint.textContent = liveAvailable
         ? "Sent securely to /api/llm (Gemini multimodal, not stored on server)."
-        : "Switch to Live mode in the top bar for real PDF/photo extraction.";
+        : (liveProbeError || "Checking Live AI availability on /api/llm...");
+    }
+
+    function refreshScanLiveUI() {
+      const ready = isLiveReady();
+      if (ready) {
+        statusTag.textContent = "Live Gemini AI (" + (liveProviderName || "gemini") + ")";
+        demoBtn.style.display = "none";
+      } else if (liveAvailable) {
+        statusTag.textContent = "Live AI Ready (auto-enables on scan)";
+        demoBtn.style.display = "inline-flex";
+      } else {
+        statusTag.textContent = "Checking /api/llm...";
+        if (liveProbeError) statusTag.textContent = "Demo Preview (Live unavailable)";
+        demoBtn.style.display = "inline-flex";
+      }
+      if (preparedFile) {
+        demoFallbackHint.textContent = liveAvailable
+          ? "Sent securely to /api/llm (Gemini multimodal, not stored on server)."
+          : (liveProbeError || "Checking Live AI availability on /api/llm...");
+      }
+    }
+    refreshScanLiveUI();
+    if (!isLiveReady()) {
+      probeLiveEndpoint().then(function () { refreshScanLiveUI(); });
     }
 
     function renderTable() {
@@ -6517,9 +6984,22 @@
 
     async function runExtraction() {
       if (!preparedFile) return;
-      if (!(currentMode === "live" && liveAvailable)) {
-        showNotice("warn", "Live AI is off. Switch to Live in the top bar to scan real PDFs/photos, or click 'Load Sample Bill' to preview.");
-        return;
+      if (!isLiveReady()) {
+        extractBtn.disabled = true;
+        extractBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Connecting to Live AI...';
+        const ok = await probeLiveEndpoint();
+        refreshScanLiveUI();
+        if (!ok) {
+          extractBtn.disabled = false;
+          extractBtn.textContent = "Extract Items with AI";
+          showNotice("err", "Live OCR unavailable: " + (liveProbeError || "Could not reach /api/llm.") + " No fake data was substituted.");
+          return;
+        }
+        currentMode = "live";
+        modeExplicitlySaved = true;
+        saveMode();
+        updateModeTags();
+        refreshScanLiveUI();
       }
       scanning = true;
       extractBtn.disabled = true;
@@ -6580,10 +7060,18 @@
         extractedMeta = null;
         renderFileBox();
         renderTable();
-        if (currentMode === "live" && liveAvailable) {
+        if (isLiveReady()) {
           runExtraction();
         } else {
-          showNotice("warn", "File ready (" + prep.fileName + "). Switch to Live mode in the top bar for real OCR extraction.");
+          showNotice("ok", "File ready (" + prep.fileName + "). Connecting to Live AI for real OCR extraction...");
+          probeLiveEndpoint().then(function (ok) {
+            refreshScanLiveUI();
+            if (ok) {
+              runExtraction();
+            } else {
+              showNotice("err", "Live OCR unavailable: " + (liveProbeError || "Could not reach /api/llm.") + " Check GEMINI_API_KEY on the server or try 'Load Sample Bill' to preview.");
+            }
+          });
         }
       }).catch(function (err) {
         showNotice("err", err && err.message ? err.message : "Could not load file.");
@@ -6732,19 +7220,29 @@
 
     $("mode-demo-btn").addEventListener("click", function () {
       currentMode = "demo";
+      modeExplicitlySaved = true;
       saveMode();
       updateModeTags();
       if (restockReady) commentaryState.stale = true;
       renderCommentaryCard();
     });
     $("mode-live-btn").addEventListener("click", function () {
-      if (!liveAvailable) return;
-      currentMode = "live";
-      saveMode();
-      updateModeTags();
-      if (restockReady) commentaryState.stale = true;
-      renderCommentaryCard();
-      showToast("Live AI active — upload a PDF invoice or scan a bill photo.");
+      const btn = $("mode-live-btn");
+      btn.disabled = true;
+      probeLiveEndpoint().then(function (ok) {
+        btn.disabled = false;
+        if (!ok) {
+          showToast(liveProbeError || "Live AI is not configured on this server.", "err");
+          return;
+        }
+        currentMode = "live";
+        modeExplicitlySaved = true;
+        saveMode();
+        updateModeTags();
+        if (restockReady) commentaryState.stale = true;
+        renderCommentaryCard();
+        showToast("Live AI active — upload a PDF invoice or scan a bill photo.");
+      });
     });
 
     const headerScanBtn = $("header-scan-btn");
@@ -6792,6 +7290,51 @@
         },
         true
       );
+    }
+
+    const menuBak = $("menu-backup-btn");
+    if (menuBak) menuBak.addEventListener("click", function () { menuDd.classList.remove("open"); exportStoreBackup(); });
+    const menuRes = $("menu-restore-btn");
+    const bakInput = $("backup-file-input");
+    if (menuRes && bakInput) {
+      menuRes.addEventListener("click", function () { menuDd.classList.remove("open"); bakInput.click(); });
+      bakInput.addEventListener("change", function () {
+        const f = bakInput.files && bakInput.files[0];
+        bakInput.value = "";
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            const nextState = validateBackupObject(parsed);
+            if (!nextState) {
+              showToast("Invalid StockSense backup file.", "err");
+              return;
+            }
+            confirmInPage(
+              "Restore store backup",
+              "Replace current store data with " + nextState.items.length + " item(s), " + nextState.ledger.length + " sales row(s), and " + nextState.scanHistory.length + " scan record(s) from " + f.name + "?",
+              "Restore backup",
+              function () {
+                state = nextState;
+                selectedForecastId = "ALL";
+                convPreview = null;
+                lastWhatChanged = null;
+                restockReady = false;
+                commentaryState = { loading: false, data: null, stale: false };
+                $("service-level-select").value = String(state.serviceLevel);
+                saveState();
+                renderActiveTab();
+                showToast("Backup restored (" + state.items.length + " items).");
+              },
+              true
+            );
+          } catch (err) {
+            showToast("Could not parse backup JSON file.", "err");
+          }
+        };
+        reader.readAsText(f);
+      });
     }
 
     const menuStartFresh = $("menu-start-fresh-btn");
@@ -7314,11 +7857,416 @@
     undoLastLedgerGroup: undoLastLedgerGroup
   };
 
+  /* ==================== WELCOME & LIVE DATA SETUP ==================== */
+  let deviceFileHandle = null;
+
+  function openOnboarding(opts) {
+    const o = opts || {};
+    const bd = $("onboard-backdrop");
+    const card = $("onboard-card");
+    const step1 = $("onboard-step-1");
+    const step2 = $("onboard-step-2");
+    const closeBtn = $("onboard-close-btn");
+    if (!bd || !step1 || !step2) return;
+
+    $("onboard-name-input").value = state.ownerName || "";
+    $("onboard-store-input").value = state.storeName || "";
+    $("onboard-step1-err").style.display = "none";
+    $("setup-notice").style.display = "none";
+
+    const showStep2 = o.step === 2;
+    step1.style.display = showStep2 ? "none" : "block";
+    step2.style.display = showStep2 ? "block" : "none";
+    card.classList.toggle("wide", showStep2);
+    closeBtn.classList.toggle("visible", Boolean(state.onboarded));
+
+    const heading = $("live-setup-heading");
+    const nm = (state.ownerName || "").trim();
+    if (heading) heading.textContent = nm ? (nm + ", set up your Live store data") : "Set up your Live store data";
+
+    bd.classList.add("open");
+    if (!showStep2) {
+      setTimeout(function () { const inp = $("onboard-name-input"); if (inp) inp.focus(); }, 60);
+    }
+  }
+
+  function closeOnboarding() {
+    const bd = $("onboard-backdrop");
+    if (bd) bd.classList.remove("open");
+  }
+
+  function saveOnboardingProfile() {
+    const name = ($("onboard-name-input").value || "").trim();
+    const store = ($("onboard-store-input").value || "").trim();
+    if (!name) {
+      const err = $("onboard-step1-err");
+      err.style.display = "block";
+      err.textContent = "Please enter your name to continue.";
+      $("onboard-name-input").focus();
+      return false;
+    }
+    $("onboard-step1-err").style.display = "none";
+    state.ownerName = name;
+    state.storeName = store;
+    state.onboarded = true;
+    saveState();
+    updateModeTags();
+    return true;
+  }
+
+  function setSetupNotice(kind, text) {
+    const n = $("setup-notice");
+    if (!n) return;
+    n.style.display = text ? "block" : "none";
+    n.className = "notice " + (kind === "err" ? "notice-err" : kind === "warn" ? "notice-warn" : "notice-ok");
+    n.textContent = text || "";
+  }
+
+  function downloadJsonTemplate() {
+    const sample = {
+      app: "StockSense",
+      version: "2.0",
+      storeName: state.storeName || "My Kirana Store",
+      items: [
+        { id: "rice-sona", name: "Rice (Sona Masoori)", category: "Grains", unit: "kg", stock: 30, unitCost: 52, sellingPrice: 60, avgDailySales: 18, leadTimeDays: 2, packSize: 25, supplier: "Shree Traders", expiryInDays: null, aliases: ["rice", "chawal"] },
+        { id: "milk-500ml", name: "Milk 500 ml", category: "Dairy", unit: "pcs", stock: 35, unitCost: 26, sellingPrice: 28, avgDailySales: 40, leadTimeDays: 1, packSize: 10, supplier: "Local Dairy", expiryInDays: 2, aliases: ["milk", "doodh"] }
+      ]
+    };
+    downloadFile("stocksense_template.json", JSON.stringify(sample, null, 2), "application/json;charset=utf-8;");
+    showToast("Downloaded JSON starter template.");
+  }
+
+  const SQL_SCHEMA_TEXT = [
+    "CREATE TABLE items (",
+    "  id TEXT PRIMARY KEY,",
+    "  name TEXT NOT NULL,",
+    "  category TEXT DEFAULT 'General',",
+    "  unit TEXT CHECK (unit IN ('kg','pcs','L')) NOT NULL,",
+    "  stock NUMERIC NOT NULL DEFAULT 0,",
+    "  unit_cost NUMERIC NOT NULL,",
+    "  selling_price NUMERIC NOT NULL,",
+    "  avg_daily_sales NUMERIC NOT NULL DEFAULT 0,",
+    "  lead_time_days INTEGER NOT NULL DEFAULT 2,",
+    "  pack_size INTEGER NOT NULL DEFAULT 1,",
+    "  supplier TEXT DEFAULT 'General Supplier',",
+    "  expiry_in_days INTEGER,",
+    "  aliases TEXT[] DEFAULT '{}'",
+    ");",
+    "",
+    "CREATE TABLE sales_ledger (",
+    "  id TEXT PRIMARY KEY,",
+    "  ts TIMESTAMPTZ NOT NULL DEFAULT NOW(),",
+    "  item_id TEXT REFERENCES items(id),",
+    "  quantity NUMERIC NOT NULL,",
+    "  unit_price NUMERIC NOT NULL,",
+    "  total_value NUMERIC NOT NULL,",
+    "  source TEXT,",
+    "  note TEXT",
+    ");"
+  ].join("\n");
+
+  function wireOnboardingEvents() {
+    const closeBtn = $("onboard-close-btn");
+    if (closeBtn) closeBtn.addEventListener("click", closeOnboarding);
+
+    const pickDemo = $("pick-demo-mode-btn");
+    if (pickDemo) pickDemo.addEventListener("click", function () {
+      if (!saveOnboardingProfile()) return;
+      currentMode = "demo";
+      saveMode();
+      if (state.items.length === 0) {
+        const freshDemo = defaultState();
+        freshDemo.ownerName = state.ownerName;
+        freshDemo.storeName = state.storeName;
+        freshDemo.onboarded = true;
+        state = freshDemo;
+        saveState();
+      }
+      closeOnboarding();
+      renderActiveTab();
+      showToast("Welcome, " + state.ownerName + "! Exploring Demo Mode with 22 sample items.");
+    });
+
+    const pickLive = $("pick-live-mode-btn");
+    if (pickLive) pickLive.addEventListener("click", function () {
+      if (!saveOnboardingProfile()) return;
+      currentMode = "live";
+      saveMode();
+      updateModeTags();
+      const heading = $("live-setup-heading");
+      if (heading) heading.textContent = state.ownerName + ", set up your Live store data";
+      $("onboard-step-1").style.display = "none";
+      $("onboard-step-2").style.display = "block";
+      $("onboard-card").classList.add("wide");
+      $("onboard-close-btn").classList.add("visible");
+      setSetupNotice("ok", liveAvailable
+        ? "Live Gemini AI is ready! Upload a PDF invoice/photo, link a device file, or pull from a Google Sheet / database URL."
+        : "Upload CSV/JSON files, link a file on your device, or pull from a Google Sheet URL. (Set GEMINI_API_KEY on the server to enable AI bill OCR.)");
+    });
+
+    const backBtn = $("setup-back-btn");
+    if (backBtn) backBtn.addEventListener("click", function () {
+      $("onboard-step-2").style.display = "none";
+      $("onboard-step-1").style.display = "block";
+      $("onboard-card").classList.remove("wide");
+    });
+
+    const enterApp = $("setup-enter-app-btn");
+    if (enterApp) enterApp.addEventListener("click", function () {
+      state.onboarded = true;
+      currentMode = "live";
+      saveMode();
+      saveState();
+      closeOnboarding();
+      renderActiveTab();
+      showToast("Welcome to Live Mode, " + (state.ownerName || "Shop Owner") + "!");
+    });
+
+    const startEmptyBtn = $("setup-start-empty-btn");
+    if (startEmptyBtn) startEmptyBtn.addEventListener("click", function () {
+      state = {
+        dataDate: todayISO(),
+        serviceLevel: state.serviceLevel || 95,
+        budget: state.budget || DEFAULT_BUDGET,
+        items: [],
+        ledger: [],
+        orderedRecords: [],
+        purchaseList: [],
+        scanHistory: [],
+        startedFresh: true,
+        ownerName: state.ownerName,
+        storeName: state.storeName,
+        onboarded: true,
+        lastRefreshed: fmtTimeHHMM(new Date())
+      };
+      currentMode = "live";
+      saveMode();
+      saveState();
+      closeOnboarding();
+      switchTab("Items");
+      showToast("Started fresh with an empty store. Upload a PDF, CSV, or scan a bill!");
+    });
+
+    const upPdf = $("setup-upload-pdf-btn");
+    if (upPdf) upPdf.addEventListener("click", function () { closeOnboarding(); openScanDocumentModal({ mode: "inventory" }); });
+    const upCsv = $("setup-upload-csv-btn");
+    if (upCsv) upCsv.addEventListener("click", function () { closeOnboarding(); $("items-csv-input").click(); });
+    const aiNotes = $("setup-ai-notes-btn");
+    if (aiNotes) aiNotes.addEventListener("click", function () { closeOnboarding(); openAiInventoryModal(); });
+    const resJson = $("setup-restore-json-btn");
+    if (resJson) resJson.addEventListener("click", function () { closeOnboarding(); $("backup-file-input").click(); });
+
+    const dlTpl = $("setup-dl-template-btn");
+    if (dlTpl) dlTpl.addEventListener("click", downloadCsvTemplate);
+    const dlJson = $("setup-dl-json-schema-btn");
+    if (dlJson) dlJson.addEventListener("click", downloadJsonTemplate);
+    const copyFmt = $("setup-copy-format-btn");
+    if (copyFmt) copyFmt.addEventListener("click", function () {
+      const txt = $("setup-format-preview").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          setSetupNotice("ok", "CSV header & example rows copied to clipboard.");
+        }).catch(function () { setSetupNotice("warn", "Could not copy automatically — select the text box above."); });
+      } else {
+        setSetupNotice("warn", "Copy not available — select the format box above.");
+      }
+    });
+
+    const devStatus = $("setup-device-status");
+    const devLink = $("setup-device-link-btn");
+    const devSave = $("setup-device-save-btn");
+    if (devLink) devLink.addEventListener("click", async function () {
+      if (typeof window.showOpenFilePicker !== "function") {
+        setSetupNotice("warn", "Direct live file linking requires Chrome or Edge desktop. Opening standard file picker instead.");
+        $("items-csv-input").click();
+        return;
+      }
+      try {
+        const handles = await window.showOpenFilePicker({
+          types: [{ description: "StockSense CSV or JSON", accept: { "text/csv": [".csv"], "application/json": [".json"] } }],
+          multiple: false
+        });
+        if (!handles || !handles[0]) return;
+        deviceFileHandle = handles[0];
+        const file = await deviceFileHandle.getFile();
+        const text = await file.text();
+        if (file.name.toLowerCase().endsWith(".json")) {
+          const parsed = validateBackupObject(JSON.parse(text));
+          if (!parsed) throw new Error("Invalid StockSense JSON format.");
+          parsed.ownerName = state.ownerName || parsed.ownerName || "";
+          parsed.storeName = state.storeName || parsed.storeName || "";
+          parsed.onboarded = true;
+          state = parsed;
+          saveState();
+          renderActiveTab();
+          devStatus.textContent = "Linked: " + file.name + " (" + state.items.length + " items)";
+          devSave.disabled = false;
+          setSetupNotice("ok", "Loaded " + state.items.length + " items from device file " + file.name + ".");
+        } else {
+          const parsedCsv = validateAndParseCsv(text);
+          if (parsedCsv.validItems.length === 0) throw new Error(parsedCsv.errors[0] || "No valid CSV rows found.");
+          state.items = parsedCsv.validItems;
+          state.startedFresh = false;
+          state.onboarded = true;
+          markDataRefreshed();
+          renderActiveTab();
+          devStatus.textContent = "Linked: " + file.name + " (" + state.items.length + " items)";
+          devSave.disabled = false;
+          setSetupNotice("ok", "Linked device file " + file.name + " and imported " + state.items.length + " items.");
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        setSetupNotice("err", "Device link failed: " + (err && err.message ? err.message : "Could not read file."));
+      }
+    });
+
+    if (devSave) devSave.addEventListener("click", async function () {
+      if (!deviceFileHandle) return;
+      try {
+        const writable = await deviceFileHandle.createWritable();
+        if (deviceFileHandle.name.toLowerCase().endsWith(".json")) {
+          await writable.write(JSON.stringify({ app: "StockSense", version: "2.0", exportedAt: new Date().toISOString(), state: state }, null, 2));
+        } else {
+          const header = "name,category,unit,stock,unitCost,sellingPrice,avgDailySales,leadTimeDays,packSize,supplier,expiryInDays,aliases";
+          const lines = state.items.map(function (it) {
+            return [it.name, it.category, it.unit, it.stock, it.unitCost, it.sellingPrice, it.avgDailySales, it.leadTimeDays, it.packSize, it.supplier, it.expiryInDays != null ? it.expiryInDays : "", (it.aliases || []).join("|")].map(csvCell).join(",");
+          });
+          await writable.write([header].concat(lines).join("\n"));
+        }
+        await writable.close();
+        setSetupNotice("ok", "Saved latest store updates back to " + deviceFileHandle.name + ".");
+      } catch (err) {
+        setSetupNotice("err", "Could not save back to device file: " + (err && err.message ? err.message : "permission denied"));
+      }
+    });
+
+    const devCam = $("setup-device-cam-btn");
+    if (devCam) devCam.addEventListener("click", function () { closeOnboarding(); openScanDocumentModal({ mode: "inventory", autoCamera: true }); });
+
+    const devPersist = $("setup-device-persist-btn");
+    if (devPersist) devPersist.addEventListener("click", async function () {
+      if (navigator.storage && typeof navigator.storage.persist === "function") {
+        const granted = await navigator.storage.persist();
+        devStatus.textContent = granted ? "Status: Storage pinned permanently on this device" : "Status: Local storage active (browser decides retention)";
+        setSetupNotice(granted ? "ok" : "warn", granted ? "Browser storage is now pinned on this device." : "Your browser kept standard storage permissions.");
+      } else {
+        setSetupNotice("warn", "Persistent storage API not supported in this browser — use Backup JSON regularly.");
+      }
+    });
+
+    const dbUrlInp = $("setup-db-url-input");
+    const dbPull = $("setup-db-pull-btn");
+    const dbPush = $("setup-db-push-btn");
+    const dbSchema = $("setup-db-schema-btn");
+
+    function isSafeHttpUrl(raw) {
+      try {
+        const u = new URL(raw);
+        return u.protocol === "https:" || u.hostname === "localhost" || u.hostname === "127.0.0.1";
+      } catch (e) { return false; }
+    }
+
+    if (dbPull) dbPull.addEventListener("click", async function () {
+      const url = (dbUrlInp.value || "").trim();
+      if (!isSafeHttpUrl(url)) {
+        setSetupNotice("err", "Enter a valid https:// URL (e.g. a published Google Sheet CSV link or JSON endpoint).");
+        return;
+      }
+      dbPull.disabled = true;
+      dbPull.textContent = "Pulling...";
+      setSetupNotice("", "");
+      try {
+        const resp = await fetch(url, { method: "GET" });
+        if (!resp.ok) throw new Error("Endpoint returned HTTP " + resp.status);
+        const ct = String(resp.headers.get("content-type") || "").toLowerCase();
+        const body = await resp.text();
+        if (ct.includes("json") || body.trim().startsWith("{") || body.trim().startsWith("[")) {
+          const rawJson = JSON.parse(body);
+          const candidate = Array.isArray(rawJson) ? { items: rawJson, startedFresh: false } : rawJson;
+          const next = validateBackupObject(candidate);
+          if (!next) throw new Error("JSON did not contain valid StockSense items.");
+          next.ownerName = state.ownerName || next.ownerName || "";
+          next.storeName = state.storeName || next.storeName || "";
+          next.onboarded = true;
+          state = next;
+          saveState();
+          renderActiveTab();
+          setSetupNotice("ok", "Synced " + state.items.length + " item(s) from database URL.");
+        } else {
+          const parsedCsv = validateAndParseCsv(body);
+          if (parsedCsv.validItems.length === 0) throw new Error(parsedCsv.errors[0] || "CSV had no valid rows. Check required columns below.");
+          state.items = parsedCsv.validItems;
+          state.startedFresh = false;
+          state.onboarded = true;
+          markDataRefreshed();
+          renderActiveTab();
+          setSetupNotice("ok", "Imported " + state.items.length + " item(s) from CSV/Sheet URL.");
+        }
+      } catch (err) {
+        setSetupNotice("err", "Could not pull from URL: " + (err && err.message ? err.message : "CORS or network error") + ". Make sure the URL is public and allows CORS.");
+      } finally {
+        dbPull.disabled = false;
+        dbPull.textContent = "Pull Data from URL";
+      }
+    });
+
+    if (dbPush) dbPush.addEventListener("click", async function () {
+      const url = (dbUrlInp.value || "").trim();
+      if (!isSafeHttpUrl(url)) {
+        setSetupNotice("err", "Enter a valid https:// REST endpoint URL to push your store snapshot.");
+        return;
+      }
+      dbPush.disabled = true;
+      dbPush.textContent = "Pushing...";
+      try {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ app: "StockSense", version: "2.0", exportedAt: new Date().toISOString(), state: state })
+        });
+        if (!resp.ok) throw new Error("Endpoint returned HTTP " + resp.status);
+        setSetupNotice("ok", "Pushed snapshot (" + state.items.length + " items) to your database endpoint.");
+      } catch (err) {
+        setSetupNotice("err", "Could not push to URL: " + (err && err.message ? err.message : "CORS or network error"));
+      } finally {
+        dbPush.disabled = false;
+        dbPush.textContent = "Push Snapshot (POST JSON)";
+      }
+    });
+
+    if (dbSchema) dbSchema.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(SQL_SCHEMA_TEXT).then(function () {
+          setSetupNotice("ok", "SQL table schema copied! Paste it into Postgres, Supabase, or SQLite.");
+        }).catch(function () { setSetupNotice("warn", "Could not copy automatically."); });
+      } else {
+        setSetupNotice("warn", "Clipboard unavailable in this browser.");
+      }
+    });
+
+    const menuSetup = $("menu-setup-btn");
+    if (menuSetup) menuSetup.addEventListener("click", function () {
+      $("menu-dropdown").classList.remove("open");
+      openOnboarding({ step: 1 });
+    });
+    const menuConn = $("menu-connect-data-btn");
+    if (menuConn) menuConn.addEventListener("click", function () {
+      $("menu-dropdown").classList.remove("open");
+      openOnboarding({ step: 2 });
+    });
+    const stripConn = $("strip-connect-data-btn");
+    if (stripConn) stripConn.addEventListener("click", function () { openOnboarding({ step: 2 }); });
+  }
+
   /* ==================== INIT ==================== */
   renderNavTabs();
   wireEvents();
+  wireOnboardingEvents();
   renderActiveTab();
   probeLiveEndpoint();
+  if (!state.onboarded) {
+    openOnboarding({ step: 1 });
+  }
 })();
 </script>
 </body>
