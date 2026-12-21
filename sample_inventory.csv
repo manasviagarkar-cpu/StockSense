@@ -1,0 +1,23 @@
+name,category,unit,stock,unitCost,sellingPrice,avgDailySales,leadTimeDays,packSize,supplier,expiryInDays,aliases
+Rice,Grains,kg,30,52,60,18,2,25,Shree Traders,,rice|chawal
+Basmati Rice,Grains,kg,48,95,112,6,3,10,Shree Traders,,basmati
+Wheat Flour,Grains,kg,98,36,42,14,2,10,Shree Traders,,atta|gehu
+Toor Dal,Pulses,kg,40,128,148,5,3,5,Gupta Wholesale,,toor|dal
+Moong Dal,Pulses,kg,24,110,128,3,3,5,Gupta Wholesale,,moong
+Sugar,Staples,kg,70,41,46,9,2,25,Gupta Wholesale,,sugar|cheeni|sakhar
+Salt,Staples,pcs,60,18,22,7,3,20,Gupta Wholesale,,salt|namak
+Sunflower Oil,Oils,L,20,125,142,8,3,12,Patil Oil Agency,,cooking oil|sunflower|tel
+Groundnut Oil,Oils,L,138,190,215,2.5,4,12,Patil Oil Agency,,groundnut oil|shengdana oil
+Tea Powder,Beverages,pcs,36,95,110,4,4,10,Kisan Distributors,,tea|chai
+Milk,Dairy,pcs,35,26,28,40,1,10,Local Dairy,2,milk|doodh
+Biscuits,Snacks,pcs,240,8.5,10,30,3,48,Kisan Distributors,60,biscuit|biscuits
+Noodles,Snacks,pcs,180,11,14,20,4,48,Kisan Distributors,,noodles|maggi
+Bath Soap,Personal Care,pcs,66,28,34,6,5,24,City FMCG,,soap
+Detergent,Household,pcs,30,82,98,3,5,10,City FMCG,,detergent
+Turmeric,Spices,pcs,20,52,64,2,5,10,City FMCG,,turmeric|haldi
+Chilli Powder,Spices,pcs,16,68,82,1.5,5,10,City FMCG,,chilli|mirchi
+Eggs,Dairy,pcs,420,5.8,7,60,2,30,Local Dairy,10,egg|eggs|anda
+Onion,Vegetables,kg,150,24,30,22,1,25,Mandi Supplier,,onion|kanda
+Potato,Vegetables,kg,140,20,26,20,1,25,Mandi Supplier,,potato|aloo|batata
+Bread,Bakery,pcs,50,30,40,15,1,10,Local Bakery,3,bread|pav
+Yogurt,Dairy,pcs,55,18,22,10,1,12,Local Dairy,4,yogurt|dahi
